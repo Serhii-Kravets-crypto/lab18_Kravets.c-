@@ -1,0 +1,143 @@
+// lab18_Kravets.cрр.cpp : This file contains the 'main' function. Program execution begins and ends there.
+//
+
+#include <iostream>
+using namespace std;
+#include "windows.h"
+
+class Matrix
+{
+private:
+
+    int data[2][3];
+
+public:
+
+    Matrix()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                data[i][j] = 0;
+            }
+        }
+    }
+
+    void set(int values[2][3])
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                data[i][j] = values[i][j];
+            }
+        }
+    }
+
+    void show()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                cout << data[i][j] << " ";
+            }
+            cout << endl;
+        }
+    }
+
+    Matrix operator+(Matrix& other)
+    {
+        Matrix result;
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                result.data[i][j] = this->data[i][j] + other.data[i][j];
+            }
+        }
+        return result;
+    }
+
+    Matrix operator-(Matrix& other)
+    {
+        Matrix result;
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                result.data[i][j] = this->data[i][j] - other.data[i][j];
+            }
+        }
+        return result;
+    }
+
+    bool operator==(Matrix& other)
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                if (this->data[i][j] != other.data[i][j])
+                {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+};
+
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+    int arr1[2][3] = { {5, 8, 3},
+                       {2, 7, 1} };
+
+    int arr2[2][3] = { {4, 2, 3},
+                       {2, 5, 1} };
+
+    Matrix m1;
+    Matrix m2;
+    Matrix mResult;
+
+    m1.set(arr1);
+    m2.set(arr2);
+
+    cout << "Матриця 1" << endl;
+    m1.show();
+
+    cout << "\nМатриця 2" << endl;
+    m2.show();
+
+    cout << "\nРезультат додавання (m1 + m2)" << endl;
+    mResult = m1 + m2;
+    mResult.show();
+
+    cout << "\nРезультат віднімання (m1 - m2)" << endl;
+    mResult = m1 - m2;
+    mResult.show();
+
+    cout << "\nРезультат порівняння (m1 == m2)" << endl;
+    if (m1 == m2)
+    {
+        cout << "Матриці однакові" << endl;
+    }
+    else
+    {
+        cout << "Матриці різні" << endl;
+    }
+
+    cout << "\nРезультат порівняння (m1 == m1)" << endl;
+    if (m1 == m1)
+    {
+        cout << "Матриці однакові" << endl;
+    }
+    else
+    {
+        cout << "Матриці різні" << endl;
+    }
+}
